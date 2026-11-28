@@ -1,3 +1,5 @@
+vim.loader.enable()
+
 vim.opt.number = true
 vim.opt.termguicolors = true
 vim.opt.mouse = 'a'
@@ -27,3 +29,5 @@ vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', {desc = '退出终端插入模�
 vim.opt.foldenable = false
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+
+
