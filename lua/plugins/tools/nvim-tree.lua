@@ -2,7 +2,7 @@
 return {
     src = T.gh('nvim-tree', 'nvim-tree.lua'),
     data = {
-        event = 'VimEnter',
+        event = 'UiEnter',
         opts = function ()
             require('nvim-tree').setup({
                 view = { width = 30 },
