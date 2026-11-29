@@ -1,15 +1,28 @@
 ---@type vim.pack.Spec
-return {
+--[[return {
     src = T.gh('olimorris', 'onedarkpro.nvim'),
     data = {
         opts = function ()
-            local theme = 'onedark'
-
             require('onedarkpro').setup({
                 theme = theme,
             })
 
-            vim.cmd.colorscheme(theme)
+            vim.cmd.colorscheme('onedark')
+        end
+    }
+}]]
+
+return {
+    src = T.gh('folke', 'tokyonight.nvim'),
+    data = {
+        opts = function ()
+            require('tokyonight').setup({
+                styles = {
+                    comments = { italic = false },
+                    keywords = { italic = false },
+                }
+            })
+            vim.cmd.colorscheme('tokyonight-storm')
         end
     }
 }

@@ -15,11 +15,12 @@ return {
         opts = function ()
             vim.lsp.enable({
                 'emmylua_ls',
+
                 'rust_analyzer',
                 'clangd',
                 'hls',
+                'zls', 
                 'bashls',
-                'pylsp',
             })
             vim.diagnostic.config({
                 virtual_text = false,

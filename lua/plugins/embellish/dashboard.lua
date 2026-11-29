@@ -16,17 +16,43 @@ return {
                         '       ___/ / /_/ / / __/ /  / /_/ />  <          ',
                         '      /____/\\__, /_/_/ /_/   \\__,_/_/|_|        ',
                         '           /____/                                 ',
-                        '>_               -- Out of World --             >_',
+                        '>_               -- Out of World --             >_'
+                    },
+                    week_header = {
+                        enable = true
+                    },
+                    shortcut = {
+                        { desc = "󰚰 Update", group = '@property', action = 'lua vim.pack.update()', key = 'u' },
+                        {
+                            icon = ' ',
+                            icon_hl = '@variable',
+                            desc = 'Files',
+                            group = 'Label',
+                            action = 'Fzf_lua files',
+                            key = 'f'
+                        },
+                        {
+                            desc = '󰫳 Fzf',
+                            group = 'DiagnosticHint',
+                            action = 'FZF',
+                            key = 'a'
+                        },
+                        {
+                            desc = ' Nvim Config Files',
+                            group = 'Number',
+                            action = 'e $HOME/.config/nvim',
+                            key = 'd'
+                        }
                     },
                     footer = {
-                        '                 Ciallo ~( <·w< )^*               ',
-                    },
+                        '                 Ciallo ~( <·w< )^*               '
+                    }
                 }
             })
-            vim.api.nvim_set_hl(0, 'DashboardHeader', { fg = '#7bc6d0', bold = true })
-            vim.api.nvim_set_hl(0, 'DashboardProjectTitle', { fg = '#7bc6d0', bold = true })
-            vim.api.nvim_set_hl(0, 'DashboardMruTitle', { fg = '#7bc6d0', bold = true })
-            vim.api.nvim_set_hl(0, 'DashboardShortCut', { fg = '#7bc6d0', bold = true })
+            vim.api.nvim_set_hl(0, 'DashboardHeader', { link = 'Title' })
+            vim.api.nvim_set_hl(0, 'DashboardProjectTitle', { link = 'Keyword' })
+            vim.api.nvim_set_hl(0, 'DashboardMruTitle', { link = 'Boolean' })
+            vim.api.nvim_set_hl(0, 'DashboardShortCut', { link = 'Type' })
         end
     }
 }
