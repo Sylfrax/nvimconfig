@@ -108,7 +108,7 @@ M.lazy = function(plug)
     -- 只有既没有 event 也没有 ft 的插件才立即加载。
     -- 旧实现把 else 挂在 if d.ft 上，导致所有 event 插件在启动时被加载一次，
     -- 事件触发时又被加载一次。
-    if not d.event and not d.ft then
+    if not d.event and not d.ft and not d.cmd then
         load()
     end
 end
