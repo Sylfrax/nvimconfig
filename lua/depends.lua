@@ -7,5 +7,8 @@ return {
     },
     {
         src = T.gh('rcarriga', 'nvim-notify')
+    },
+    {
+        src = T.gh('nvim-lua', 'plenary.nvim')
     }
 }

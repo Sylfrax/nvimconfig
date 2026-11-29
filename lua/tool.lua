@@ -44,6 +44,7 @@ end
 ---@field ft? string|string[]
 ---@field once? boolean
 ---@field opts? function
+---@field cmd? string
 
 ---@class Spec : vim.pack.Spec
 ---@field data? Data
@@ -98,6 +99,12 @@ M.lazy = function(plug)
         })
     end
 
+    if d.cmd then
+        vim.api.nvim_create_user_command(d.cmd, function(ev)
+            load()
+            vim.cmd(d.cmd .. ev.args)
+        end, { nargs = '*' })
+    end
     -- 只有既没有 event 也没有 ft 的插件才立即加载。
     -- 旧实现把 else 挂在 if d.ft 上，导致所有 event 插件在启动时被加载一次，
     -- 事件触发时又被加载一次。
