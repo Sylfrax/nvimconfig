@@ -98,8 +98,12 @@ M.lazy = function(plug)
     end
 
     local defer = function(fn)
-        return function()
-            vim.defer_fn(fn, defer_time * 50)
+        if defer_time == 0 then
+            return load
+        else
+            return function()
+                vim.defer_fn(fn, defer_time * 50)
+            end
         end
     end
 
