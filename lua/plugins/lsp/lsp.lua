@@ -18,7 +18,7 @@ return {
 
                 'rust_analyzer',
                 'clangd',
-                'hls',
+                'ocamllsp',
                 'zls', 
                 'bashls',
             })

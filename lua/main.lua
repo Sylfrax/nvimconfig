@@ -10,6 +10,8 @@ local function add(specs, load)
     end
 end
 
+
+
 -- 依赖先加载，后面的插件 setup 时才能 require 到它们。
 add(require('depends'), function (data)
     vim.cmd.packadd(data.spec.name)

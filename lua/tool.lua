@@ -30,6 +30,10 @@ M.addplug = function(dir)
                     ("failed to load plugin spec %s: %s"):format(path, spec),
                     vim.log.levels.ERROR
                 )
+            elseif type(spec) == 'table' and not spec.src then
+                for _, spc in ipairs(spec) do
+                    p[#p + 1] = spc
+                end
             elseif type(spec) == "table" then
                 p[#p + 1] = spec
             end
