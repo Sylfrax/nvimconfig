@@ -125,7 +125,7 @@ M.lazy = function(plug)
     if d.cmd then
         vim.api.nvim_create_user_command(d.cmd, function(ev)
             defer(load)()
-            vim.cmd(d.cmd .. ev.args)
+            vim.cmd(d.cmd .. ' ' .. ev.args)
         end, { nargs = '*' })
     end
     
