@@ -1,3 +1,4 @@
+
 ---@class Tool
 ---@field gh function
 ---@field addplug function
@@ -48,6 +49,7 @@ end
 ---@field ft? string|string[]
 ---@field once? boolean
 ---@field opts? function
+---@field defer? integer 
 ---@field cmd? string
 
 ---@class Spec : vim.pack.Spec
@@ -86,12 +88,25 @@ M.lazy = function(plug)
         end
     end
 
+
+
     local once = d.once ~= false
+
+    local defer_time = 0
+    if d.defer != nil and d.defer > 0 then 
+        defer_time = d.defer
+    end
+
+    local defer = function(fn)
+        return function()
+            vim.defer_fn(fn, defer_time * 50)
+        end
+    end
 
     if d.event then
         vim.api.nvim_create_autocmd(d.event, {
             once = once,
-            callback = load,
+            callback = defer(load),
         })
     end
 
@@ -99,13 +114,13 @@ M.lazy = function(plug)
         vim.api.nvim_create_autocmd("FileType", {
             once = once,
             pattern = d.ft,
-            callback = load,
+            callback = defer(load),
         })
     end
 
     if d.cmd then
         vim.api.nvim_create_user_command(d.cmd, function(ev)
-            load()
+            defer(load)()
             vim.cmd(d.cmd .. ev.args)
         end, { nargs = '*' })
     end
@@ -113,7 +128,8 @@ M.lazy = function(plug)
 
     if not d.event and 
         not d.ft and 
-        not d.cmd then
+        not d.cmd and
+        not d.defer then
         load()
     end
 end
