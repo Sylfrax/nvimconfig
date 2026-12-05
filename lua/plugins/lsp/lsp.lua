@@ -16,9 +16,11 @@ return {
             vim.lsp.enable({
                 'emmylua_ls',
 
+                'gopls',
                 'rust_analyzer',
                 'clangd',
                 'ocamllsp',
+
                 'zls', 
                 'bashls',
             })
